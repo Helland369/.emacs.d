@@ -21,7 +21,7 @@
 ;; set font and font size
 (set-face-attribute 'default nil
 		    :family "Iosevka Nerd Font"
-		    :height 120)
+		    :height 160)
 
 ;; Turn off ui elements
 (setq default-frame-alist
