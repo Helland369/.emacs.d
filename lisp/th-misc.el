@@ -25,7 +25,7 @@
    ("C-c C-<" . mc/mark-all-like-this)
    ("C-c s" . mc/mark-all-like-this-dwim)))
 
-;; Use aspell for spell checking
+;; Use hunspell for spell checking
 (use-package ispell
   :ensure nil
   :config
@@ -40,11 +40,17 @@
   ((text-mode . flyspell-mode)
    (org-mode  . flyspell-mode)
    (prog-mode . flyspell-prog-mode))
-  :custom
-  (custom-set-faces
-   '(flyspell-incorrect ((t (:underline (:style wave :color "red"))))))
+  :custom-face
+  (flyspell-incorrect ((t (:underline (:style wave :color "red")))))
   :config
   (setq flyspell-default-dictionary "en_GB"))
+
+(use-package flyspell-correct
+  :ensure t
+  :after flyspell
+  :bind (:map flyspell-mode-map
+              ("C-;" . flyspell-correct-wrapper)
+              ("C-c $" . flyspell-correct-at-point)))
 
 ;; Deal with trailing white space
 (add-hook 'before-save-hook 'delete-trailing-whitespace)
