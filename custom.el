@@ -6,9 +6,9 @@
  ;; If there is more than one, they won't work right.
  '(package-selected-packages
    '(cape consult corfu csproj-mode dired-preview diredc diredfl dirvish
-          eat embark-consult flycheck geiser-guile ghostel
-          ghostel-eshell git-modes guix lsp-mode lsp-pyright lsp-ui
-          magit magit-todos marginalia markdown-mode mu4e-alert
+          eat embark-consult flycheck flyspell-correct geiser-guile
+          ghostel ghostel-eshell git-modes guix lsp-mode lsp-pyright
+          lsp-ui magit magit-todos marginalia markdown-mode mu4e-alert
           multiple-cursors orderless org-modern org-msg popper
           prettier-js protobuf-mode rainbow-delimiters sly vertico
           vundo xdg-launcher yasnippet))

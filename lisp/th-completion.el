@@ -86,10 +86,15 @@
   :ensure t
   :init
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
-  (add-hook 'completion-at-point-functions #'cape-dict)
   (add-hook 'completion-at-point-functions #'cape-file)
-  :config
-  (setq cape-dict-file "/usr/share/dict"))
+  (add-hook 'completion-at-point-functions #'ispell-completion-at-point))
+
+;; run these commands to create the dictionary for the specified language
+;; mkdir -p ~/.local/share/dict
+;; unmunch /usr/share/hunspell/en_GB.dic /usr/share/hunspell/en_GB.aff \
+;;   | sort -u > ~/.local/share/dict/en_GB-words
+(setq ispell-complete-word-dict
+      (expand-file-name "~/.local/share/dict/en_GB-words"))
 
 (setq dabbrev-ignore-case t
       dabbrev-check-other-buffers t
