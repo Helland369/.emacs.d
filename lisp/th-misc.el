@@ -29,7 +29,9 @@
 (use-package ispell
   :ensure nil
   :config
-  (setq-default ispell-program-name "aspell"))
+  (setq-default ispell-program-name "hunspell")
+  :bind
+  (("C-c d" . ispell-change-dictionary)))
 
 ;; Make sure you spell correctly
 (use-package flyspell
@@ -37,10 +39,12 @@
   :hook
   ((text-mode . flyspell-mode)
    (org-mode  . flyspell-mode)
-   (prog-mode . flyspell-prog-mode)))
+   (prog-mode . flyspell-prog-mode))
   :custom
   (custom-set-faces
    '(flyspell-incorrect ((t (:underline (:style wave :color "red"))))))
+  :config
+  (setq flyspell-default-dictionary "en_GB"))
 
 ;; Deal with trailing white space
 (add-hook 'before-save-hook 'delete-trailing-whitespace)
