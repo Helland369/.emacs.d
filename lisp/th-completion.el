@@ -1,5 +1,12 @@
 ;; -*- lexical-binding: t; -*-
 ;;; Commentary:
+;;; For the cape completion:
+;;; These commands generate a dictionary in a plain text format so that cape can read and use them;
+;;; Commands to run;
+;;; mkdir -p ~/.local/share/dict
+;;; unmunch /usr/share/hunspell/en_GB.dic /usr/share/hunspell/en_GB.aff \
+;;;   | sort -u > ~/.local/share/dict/en_GB-words
+;;; in the commands above change "en_GB" to the language you need.
 ;;; Config That is related to vertico: M-x menu, find file, search buffer, etc
 ;;; Code:
 
@@ -81,20 +88,29 @@
   (corfu-cycle t)
   (corfu-auto t))
 
+(defun th/dict-word-files ()
+  "Word list(s) matching the current ispell dictionary."
+  (let ((dict (or (bound-and-true-p ispell-local-dictionary)
+                  (bound-and-true-p ispell-dictionary)
+                  "en_GB")))
+    (seq-filter #'file-exists-p
+                (mapcar (lambda (lang)
+                          (expand-file-name
+                           (format "~/.local/share/dict/%s-words" lang)))
+                        (split-string dict ",")))))
+
 ;; completion for regular text e.g org-mode
 (use-package cape
   :ensure t
+  :custom
+  (cape-dict-file #'th/dict-word-files)
   :init
   (add-hook 'completion-at-point-functions #'cape-dabbrev)
   (add-hook 'completion-at-point-functions #'cape-file)
-  (add-hook 'completion-at-point-functions #'ispell-completion-at-point))
-
-;; run these commands to create the dictionary for the specified language
-;; mkdir -p ~/.local/share/dict
-;; unmunch /usr/share/hunspell/en_GB.dic /usr/share/hunspell/en_GB.aff \
-;;   | sort -u > ~/.local/share/dict/en_GB-words
-(setq ispell-complete-word-dict
-      (expand-file-name "~/.local/share/dict/en_GB-words"))
+  (add-hook 'text-mode-hook
+            (lambda ()
+              (add-hook 'completion-at-point-functions
+                        (cape-capf-super #'cape-dabbrev #'cape-dict) nil t))))
 
 (setq dabbrev-ignore-case t
       dabbrev-check-other-buffers t

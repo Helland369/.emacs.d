@@ -25,26 +25,34 @@
    ("C-c C-<" . mc/mark-all-like-this)
    ("C-c s" . mc/mark-all-like-this-dwim)))
 
+(defun th/change-dictionary ()
+  "Change dictionary and recheck the buffer."
+  (interactive)
+  (call-interactively #'ispell-change-dictionary)
+  (when (bound-and-true-p flyspell-mode) (flyspell-buffer)))
+
 ;; Use hunspell for spell checking
 (use-package ispell
   :ensure nil
-  :config
-  (setq-default ispell-program-name "hunspell")
+  :custom
+  (ispell-program-name "hunspell")
+  (ispell-dictionary "en_GB")
   :bind
-  (("C-c d" . ispell-change-dictionary)))
+  (("C-c d" . th/change-dictionary))
+  :config
+  (ispell-set-spellchecker-params)
+  (ispell-hunspell-add-multi-dic "en_GB,nb_NO"))
 
 ;; Make sure you spell correctly
 (use-package flyspell
   :ensure nil
   :hook
   ((text-mode . flyspell-mode)
-   (org-mode  . flyspell-mode)
    (prog-mode . flyspell-prog-mode))
   :custom-face
-  (flyspell-incorrect ((t (:underline (:style wave :color "red")))))
-  :config
-  (setq flyspell-default-dictionary "en_GB"))
+  (flyspell-incorrect ((t (:underline (:style wave :color "red"))))))
 
+;; Make it easier to correct words
 (use-package flyspell-correct
   :ensure t
   :after flyspell
